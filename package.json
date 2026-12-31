@@ -1,0 +1,13 @@
+{
+  "name": "javaquest-wix1002",
+  "version": "1.0.0",
+  "description": "Gamified, visual, hands-on Java academy with real javac/java execution for WIX1002 FOP & Viva 3 Set C.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

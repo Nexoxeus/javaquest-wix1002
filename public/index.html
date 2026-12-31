@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaQuest — Zero to Viva 3 Academy (WIX1002)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hud-header">
+    <div class="brand">
+      <div class="brand-icon">☕</div>
+      <div>
+        <h1>JavaQuest: Zero to Viva 3</h1>
+        <small id="java-status">WIX1002 FOP • Connecting Java runner…</small>
+      </div>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-pill hud-xp">
+        <div class="hud-xp-row">
+          <span id="rank-label">Lv.1 Novice</span>
+          <span id="xp-label">0 XP</span>
+        </div>
+        <div class="xp-bar"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+      </div>
+      <div class="hud-pill" title="Current Streak">🔥 <span id="streak-val">0</span></div>
+      <div class="hud-pill" title="Focus Hearts">❤️ <span id="hearts-val">5</span></div>
+      <div class="hud-pill" title="Viva 3 Bosses Cleared">👑 <span id="boss-hud">0/6</span></div>
+    </div>
+
+    <div class="hud-actions">
+      <a class="ext-link" href="https://fsktmcoders.github.io/wix1002" target="_blank" rel="noopener noreferrer">FSKTM Coders ↗</a>
+      <a class="ext-link" href="https://github.com/FSKTMCoders/wix1002-tutorial-2026-s1" target="_blank" rel="noopener noreferrer">Tutorials ↗</a>
+      <a class="ext-link" href="https://github.com/FSKTMCoders/wix1002-lab-2026-s1" target="_blank" rel="noopener noreferrer">Labs ↗</a>
+      <button class="icon-btn" id="btn-music" title="Toggle Ambient Focus Beat">🎵 Beat: Off</button>
+      <button class="icon-btn" id="btn-mute" title="Toggle Sound Effects">🔊 SFX: On</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-top-row">
+          <span>Viva 3 Readiness</span>
+          <span id="readiness-pct">0%</span>
+        </div>
+        <div class="readiness-bar"><div class="readiness-fill" id="readiness-fill" style="width:0%"></div></div>
+        <div class="boss-mini" id="boss-mini">Boss Arena: 0 / 6 cleared</div>
+      </div>
+      <div class="session-list" id="session-list"></div>
+    </aside>
+
+    <main class="workspace" id="workspace"></main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="audio.js"></script>
+  <script src="visualizers.js"></script>
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
