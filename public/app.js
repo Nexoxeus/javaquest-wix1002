@@ -613,7 +613,9 @@
         saveState();
         updateHud();
         renderSidebar();
-        renderRunResult(container.querySelector('#result-mount'), data);
+        const resultMount = container.querySelector('#result-mount');
+        renderRunResult(resultMount, data);
+        if (resultMount) resultMount.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       } catch (err) {
         container.querySelector('#result-mount').innerHTML = `
           <div class="result-panel"><div class="console-box err">Could not reach local Java server: ${esc(err.message)}</div></div>`;

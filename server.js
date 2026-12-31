@@ -161,7 +161,7 @@ function translateRuntimeError(stderr, timedOut) {
   if (timedOut) {
     hints.push({
       title: 'Execution timed out (possible infinite loop)',
-      tip: 'Your program took longer than 5 seconds and was stopped. Check your `while` / `for` loop condition and make sure the loop variable actually moves toward stopping! (Also check if `Scanner` is waiting for extra input.)',
+      tip: 'Your program took longer than 10 seconds and was stopped. Check your `while` / `for` loop condition and make sure the loop variable actually moves toward stopping! (Also check if `Scanner` is waiting for extra input.)',
     });
     return hints;
   }
@@ -420,8 +420,8 @@ async function handleRunJava(req, res) {
     const compileStart = Date.now();
     const compileRes = await runCommand(
       'javac',
-      ['-encoding', 'UTF-8', '-Xlint:none', ...javaFileNames],
-      { cwd: tmpDir, timeout: 10000 }
+      ['-J-XX:TieredStopAtLevel=1', '-J-Xms32m', '-J-Xmx160m', '-encoding', 'UTF-8', '-Xlint:none', ...javaFileNames],
+      { cwd: tmpDir, timeout: 30000 }
     );
     const compileMs = Date.now() - compileStart;
 
@@ -468,8 +468,8 @@ async function handleRunJava(req, res) {
     const runStart = Date.now();
     const runRes = await runCommand(
       'java',
-      ['-Dfile.encoding=UTF-8', '-cp', tmpDir, mainClass],
-      { cwd: tmpDir, timeout: 5000, stdin }
+      ['-XX:TieredStopAtLevel=1', '-Xms16m', '-Xmx128m', '-Dfile.encoding=UTF-8', '-cp', tmpDir, mainClass],
+      { cwd: tmpDir, timeout: 10000, stdin }
     );
     const runMs = Date.now() - runStart;
 
